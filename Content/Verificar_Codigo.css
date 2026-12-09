@@ -1,0 +1,495 @@
+﻿
+/* DISEÑO GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #f2f5f9;
+    font-family: Arial, sans-serif;
+    color: #334155;
+}
+
+
+/* FORMULARIO */
+
+#form1 {
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    width: 520px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #dce3ed;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px #dce3ed;
+}
+
+
+/* LOGOTIPO */
+
+.logo {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 35px;
+}
+
+    .logo span {
+        color: #2563eb;
+    }
+
+    .logo p {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #94a3b8;
+        margin: 6px 0 0;
+    }
+
+
+/* VOLVER */
+
+.volver {
+    margin-bottom: 25px;
+}
+
+    .volver a {
+        color: #64748b;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+        .volver a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+
+/* ICONO DEL CANDADO */
+
+.icono {
+    width: 55px;
+    height: 55px;
+    background-color: #edf4ff;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 55px;
+    margin-bottom: 22px;
+}
+
+    .icono svg {
+        width: 27px;
+        height: 27px;
+        fill: none;
+        stroke: #2563eb;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vertical-align: middle;
+    }
+
+
+/* TITULO */
+
+h1 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #334155;
+    margin: 0 0 18px;
+}
+
+
+/* DESCRIPCION */
+
+.descripcion {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+    overflow-wrap: break-word;
+}
+
+
+/* TABLA DEL CODIGO */
+
+.codigo {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+    .codigo td {
+        width: 25%;
+        padding: 0 5px;
+    }
+
+        .codigo td:first-child {
+            padding-left: 0;
+        }
+
+        .codigo td:last-child {
+            padding-right: 0;
+        }
+
+
+/* CAJAS DE LOS CUATRO NUMEROS */
+
+#form1 .contenedor input.numero {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 65px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: white;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #334155;
+}
+
+    #form1 .contenedor input.numero:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+
+/* TIEMPO DEL CODIGO */
+
+.tiempo {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin: 25px 0;
+}
+
+
+/* CAMPOS */
+
+.campo {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+    .campo label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        color: #334155;
+        margin-bottom: 10px;
+    }
+
+
+/* CAJAS DE CONTRASENA */
+
+#form1 .contenedor input.entrada {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 50px;
+    margin: 0;
+    padding: 12px 15px;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #334155;
+}
+
+    #form1 .contenedor input.entrada:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+.entrada::placeholder {
+    color: #94a3b8;
+}
+
+
+/* CONTENEDOR DEL OJO */
+
+.clave-con-ojo {
+    position: relative;
+    width: 100%;
+}
+
+#form1 .contenedor .clave-con-ojo input.entrada {
+    padding-right: 50px;
+}
+
+
+/* OCULTAR CONTRASENA */
+
+.clave {
+    -webkit-text-security: disc;
+}
+
+    .clave::placeholder {
+        -webkit-text-security: none;
+    }
+
+
+/* CHECKBOX DEL OJO */
+
+.ojo-control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+
+    /* MOSTRAR CONTRASENA */
+
+    .ojo-control:checked ~ .clave {
+        -webkit-text-security: none;
+    }
+
+
+/* ICONO DEL OJO */
+
+#form1 .contenedor .ojo-toggle {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.8'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+
+/* OJO TACHADO */
+
+#form1 .contenedor .ojo-control:checked ~ .ojo-toggle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.8'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+}
+
+
+/* PASAR MOUSE POR EL OJO */
+
+#form1 .contenedor .ojo-toggle:hover {
+    background-color: #edf4ff;
+}
+
+.ojo-control:focus-visible ~ .ojo-toggle {
+    outline: 2px solid #2563eb;
+}
+
+
+/* REQUISITOS DE CONTRASENA */
+
+.requisitos {
+    background-color: #334155;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+    .requisitos p {
+        font-weight: bold;
+        margin: 0 0 12px;
+    }
+
+    .requisitos ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .requisitos li {
+        color: white;
+        line-height: 1.5;
+        margin-bottom: 7px;
+    }
+
+        .requisitos li::before {
+            content: "\25CB";
+            margin-right: 8px;
+        }
+
+
+/* REQUISITOS CUMPLIDOS */
+
+.campo-clave:has(#txtNuevaContrasena:valid:not(:placeholder-shown))
+.requisitos li {
+    color: #86efac;
+}
+
+    .campo-clave:has(#txtNuevaContrasena:valid:not(:placeholder-shown))
+    .requisitos li::before {
+        content: "\2713";
+    }
+
+
+/* MENSAJE DE REQUISITOS CORRECTOS */
+
+.requisitos .requisitos-correctos {
+    display: none;
+    color: #86efac;
+    margin: 12px 0 0;
+}
+
+.campo-clave:has(#txtNuevaContrasena:valid:not(:placeholder-shown))
+.requisitos .requisitos-correctos {
+    display: block;
+}
+
+
+/* BORDE VERDE */
+
+#form1 .contenedor
+#txtNuevaContrasena:valid:not(:placeholder-shown) {
+    border-color: #16a34a;
+}
+
+
+/* BOTONES PRINCIPALES */
+
+#form1 .contenedor input.boton {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    margin: 0;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    #form1 .contenedor input.boton:hover {
+        background-color: #1d4ed8;
+    }
+
+    #form1 .contenedor input.boton:active {
+        background-color: #1e40af;
+    }
+
+
+/* SOLICITAR OTRO CODIGO */
+
+.reenviar {
+    text-align: center;
+    margin-top: 22px;
+}
+
+    .reenviar a {
+        color: #2563eb;
+        font-size: 14px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .reenviar a:hover {
+            text-decoration: underline;
+        }
+
+
+/* CODIGO VERIFICADO CORRECTAMENTE */
+
+.correcto {
+    background-color: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0 0 25px;
+}
+
+
+/* MENSAJES DE ERROR */
+
+.mensaje {
+    display: block;
+    width: 100%;
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* PIE DE PAGINA */
+
+.pie {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 30px 0 0;
+}
+
+
+/* AVISO DE NAVEGADOR */
+
+.aviso-navegador {
+    display: none;
+    color: #dc2626;
+    font-size: 13px;
+    text-align: center;
+}
+
+@supports not (-webkit-text-security: disc) {
+
+    .clave-con-ojo,
+    .requisitos,
+    #form1 .contenedor #btnGuardar {
+        display: none;
+    }
+
+    .aviso-navegador {
+        display: block;
+    }
+}
+
+
+/* PANTALLAS PEQUENAS */
+
+@media screen and (max-width: 500px) {
+
+    .contenedor {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #form1 .contenedor input.numero {
+        height: 55px;
+        font-size: 22px;
+    }
+}
